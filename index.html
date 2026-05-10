@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse — Know why your data changed</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              900: '#0c4a6e',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .gradient-text {
+      background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .alert-card {
+      animation: slideIn 0.6s ease-out forwards;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    @keyframes slideIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .alert-card:nth-child(1) { animation-delay: 0.1s; }
+    .alert-card:nth-child(2) { animation-delay: 0.3s; }
+    .alert-card:nth-child(3) { animation-delay: 0.5s; }
+  </style>
+</head>
+<body class="bg-gray-950 text-gray-100 antialiased">
+
+  <!-- Nav -->
+  <nav class="border-b border-gray-800 px-6 py-4">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-lg bg-brand-500 flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+          </svg>
+        </div>
+        <span class="font-semibold text-white text-lg">Pulse</span>
+      </div>
+      <a href="#early-access" class="text-sm text-brand-400 hover:text-brand-300 font-medium transition-colors">
+        Request early access →
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="max-w-5xl mx-auto px-6 pt-20 pb-16 text-center">
+    <div class="inline-flex items-center gap-2 bg-brand-900/40 border border-brand-700/40 rounded-full px-4 py-1.5 text-sm text-brand-300 mb-8 font-medium">
+      <span class="w-2 h-2 rounded-full bg-brand-400 animate-pulse"></span>
+      Built for dbt + Snowflake teams
+    </div>
+
+    <h1 class="text-5xl sm:text-6xl font-extrabold text-white leading-tight mb-6">
+      Stop guessing why<br>
+      <span class="gradient-text">your metrics changed</span>
+    </h1>
+
+    <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-4 leading-relaxed">
+      When revenue drops or conversion slips, your team wastes hours asking:
+      <em class="text-gray-300">is this a data problem or a real business problem?</em>
+    </p>
+    <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+      Pulse answers that question <strong class="text-white">automatically</strong> — in plain English, before anyone notices in the dashboard.
+    </p>
+
+    <a href="#early-access"
+      class="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-white font-semibold px-8 py-4 rounded-xl text-lg transition-colors shadow-lg shadow-brand-500/20">
+      Request early access
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+      </svg>
+    </a>
+    <p class="text-sm text-gray-600 mt-3">No pricing. No commitment. Design partner spots available.</p>
+  </section>
+
+  <!-- Demo: Alert Feed -->
+  <section class="max-w-4xl mx-auto px-6 pb-20">
+    <div class="bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden shadow-2xl">
+
+      <!-- Dashboard header -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-gray-800">
+        <div class="flex items-center gap-3">
+          <div class="flex gap-1.5">
+            <div class="w-3 h-3 rounded-full bg-red-500/70"></div>
+            <div class="w-3 h-3 rounded-full bg-yellow-500/70"></div>
+            <div class="w-3 h-3 rounded-full bg-green-500/70"></div>
+          </div>
+          <span class="text-gray-500 text-sm font-mono">pulse.app / anomalies</span>
+        </div>
+        <div class="flex items-center gap-2 text-sm text-gray-500">
+          <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+          Monitoring 47 models
+        </div>
+      </div>
+
+      <!-- Alert count bar -->
+      <div class="px-6 py-4 border-b border-gray-800 flex items-center gap-4">
+        <div class="text-2xl font-bold text-white">3 anomalies</div>
+        <div class="text-gray-500 text-sm">detected in the last 2 hours</div>
+        <div class="ml-auto text-xs text-gray-600">Last check: 4 minutes ago</div>
+      </div>
+
+      <!-- Alert cards -->
+      <div class="divide-y divide-gray-800">
+
+        <!-- Alert 1: Critical — payment_status null spike -->
+        <div class="alert-card p-6">
+          <div class="flex items-start justify-between mb-3">
+            <div class="flex items-center gap-3">
+              <div class="w-2.5 h-2.5 rounded-full bg-red-400 mt-1 flex-shrink-0"></div>
+              <div>
+                <div class="font-semibold text-white">Null spike — <span class="font-mono text-brand-400">stg_payments.payment_status</span></div>
+                <div class="text-xs text-gray-500 mt-0.5">Detected 14 minutes ago · payments · Snowflake</div>
+              </div>
+            </div>
+            <span class="text-xs bg-red-900/40 text-red-400 border border-red-800/40 px-2 py-1 rounded-full font-medium">Critical</span>
+          </div>
+
+          <!-- AI Narrative -->
+          <div class="bg-gray-800/60 border border-gray-700/50 rounded-xl p-4 text-sm text-gray-300 leading-relaxed">
+            <div class="flex items-center gap-2 text-xs text-brand-400 font-medium mb-2">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.347.347a3 3 0 00-.846 1.961l-.003.035H9.86l-.003-.035a3 3 0 00-.846-1.961l-.347-.347z"/>
+              </svg>
+              Pulse analysis
+            </div>
+            <p><span class="text-white font-medium">payment_status</span> null rate jumped from ~0.5% to <span class="text-red-400 font-semibold">42.1%</span> — a 38x spike above the 30-day baseline. 847 payment records affected.</p>
+            <p class="mt-2">A silent ETL failure in the Stripe webhook processor appears to have dropped the <span class="font-mono text-brand-400 text-xs">payment_status</span> field for transactions processed between 00:00–04:00 UTC. Consistent with a Stripe API version upgrade edge case. These records are excluded from MRR calculations — likely causing a <span class="text-red-300 font-medium">38% undercount</span> in today's revenue report.</p>
+            <p class="mt-2 text-yellow-300/80">⚠ 3 downstream models affected: <span class="font-mono text-xs">mrr, fct_revenue, rpt_exec_dashboard</span>. Re-run Stripe reconciliation job before re-running downstream models.</p>
+          </div>
+
+          <div class="mt-3 flex items-center gap-3">
+            <button class="text-xs bg-gray-800 hover:bg-gray-700 text-gray-300 px-3 py-1.5 rounded-lg transition-colors">View model</button>
+            <button class="text-xs bg-gray-800 hover:bg-gray-700 text-gray-300 px-3 py-1.5 rounded-lg transition-colors">Acknowledge</button>
+            <span class="text-xs text-gray-600 ml-auto">Sent to #data-alerts · 14m ago</span>
+          </div>
+        </div>
+
+        <!-- Alert 2: High — stg_orders row count drop -->
+        <div class="alert-card p-6">
+          <div class="flex items-start justify-between mb-3">
+            <div class="flex items-center gap-3">
+              <div class="w-2.5 h-2.5 rounded-full bg-orange-400 mt-1 flex-shrink-0"></div>
+              <div>
+                <div class="font-semibold text-white">Row count drop 75% — <span class="font-mono text-brand-400">stg_orders</span></div>
+                <div class="text-xs text-gray-500 mt-0.5">Detected 1 hour ago · orders · Snowflake</div>
+              </div>
+            </div>
+            <span class="text-xs bg-orange-900/40 text-orange-400 border border-orange-800/40 px-2 py-1 rounded-full font-medium">High</span>
+          </div>
+
+          <div class="bg-gray-800/60 border border-gray-700/50 rounded-xl p-4 text-sm text-gray-300 leading-relaxed">
+            <div class="flex items-center gap-2 text-xs text-brand-400 font-medium mb-2">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.347.347a3 3 0 00-.846 1.961l-.003.035H9.86l-.003-.035a3 3 0 00-.846-1.961l-.347-.347z"/>
+              </svg>
+              Pulse analysis
+            </div>
+            <p>Order row count fell to <span class="text-orange-400 font-semibold">3 rows</span> (30-day average: ~12/day) — 3.6σ below mean, a <span class="text-orange-300 font-medium">75% drop</span>. Combined with the payment_status anomaly, this points to a shared upstream failure.</p>
+            <p class="mt-2">This is most likely a partial ingestion outage in Fivetran or the application webhook during 00:00–06:00 UTC. Both the orders and payments tables are affected simultaneously — <strong class="text-white">not a transformation bug</strong>. Revenue metrics and conversion KPIs will read 70–75% below normal. Do NOT re-run downstream models until the source is confirmed complete.</p>
+          </div>
+
+          <div class="mt-3 flex items-center gap-3">
+            <button class="text-xs bg-gray-800 hover:bg-gray-700 text-gray-300 px-3 py-1.5 rounded-lg transition-colors">Check Fivetran logs</button>
+            <button class="text-xs bg-gray-800 hover:bg-gray-700 text-gray-300 px-3 py-1.5 rounded-lg transition-colors">Snooze 24h</button>
+            <span class="text-xs text-gray-600 ml-auto">Sent to #data-alerts · 1h ago</span>
+          </div>
+        </div>
+
+        <!-- Alert 3: Warning — stg_customers schema drift -->
+        <div class="alert-card p-6">
+          <div class="flex items-start justify-between mb-3">
+            <div class="flex items-center gap-3">
+              <div class="w-2.5 h-2.5 rounded-full bg-yellow-400 mt-1 flex-shrink-0"></div>
+              <div>
+                <div class="font-semibold text-white">Schema drift — <span class="font-mono text-brand-400">stg_customers.account_tier</span></div>
+                <div class="text-xs text-gray-500 mt-0.5">Detected 2 hours ago · customers · Snowflake</div>
+              </div>
+            </div>
+            <span class="text-xs bg-yellow-900/40 text-yellow-400 border border-yellow-800/40 px-2 py-1 rounded-full font-medium">Warning</span>
+          </div>
+
+          <div class="bg-gray-800/60 border border-gray-700/50 rounded-xl p-4 text-sm text-gray-300 leading-relaxed">
+            <div class="flex items-center gap-2 text-xs text-brand-400 font-medium mb-2">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.347.347a3 3 0 00-.846 1.961l-.003.035H9.86l-.003-.035a3 3 0 00-.846-1.961l-.347-.347z"/>
+              </svg>
+              Pulse analysis
+            </div>
+            <p>New column <span class="font-mono text-brand-400 text-xs">account_tier</span> appeared in <span class="font-mono text-brand-400 text-xs">raw.customers</span> — not present in the dbt schema definition. Additive change, no immediate breakage.</p>
+            <p class="mt-2">The application team appears to have added a new segmentation field without coordinating with the data team. <span class="text-green-400">stg_customers will still run correctly</span> — but the column won't appear downstream until documented in schema.yml. If any BI reports are already referencing <span class="font-mono text-xs text-brand-400">account_tier</span>, they will fail silently.</p>
+          </div>
+
+          <div class="mt-3 flex items-center gap-3">
+            <button class="text-xs bg-gray-800 hover:bg-gray-700 text-gray-300 px-3 py-1.5 rounded-lg transition-colors">Add to schema.yml</button>
+            <button class="text-xs bg-gray-800 hover:bg-gray-700 text-gray-300 px-3 py-1.5 rounded-lg transition-colors">Dismiss</button>
+            <span class="text-xs text-gray-600 ml-auto">Informational — not yet alerted</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Social proof / Industry quotes -->
+  <section class="max-w-5xl mx-auto px-6 pb-20">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <div class="bg-gray-900/60 border border-gray-800 rounded-xl p-6">
+        <div class="text-3xl font-extrabold text-brand-400 mb-3">83%</div>
+        <p class="text-gray-300 text-sm leading-relaxed mb-3">
+          "Trust in data rose to the <strong class="text-white">#1 organizational priority</strong> — up from 66% to 83% in one year."
+        </p>
+        <p class="text-xs text-gray-600">— dbt Labs State of Analytics Engineering, 2026</p>
+      </div>
+
+      <div class="bg-gray-900/60 border border-gray-800 rounded-xl p-6">
+        <div class="mb-3">
+          <svg class="w-6 h-6 text-gray-600" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+          </svg>
+        </div>
+        <p class="text-gray-300 text-sm leading-relaxed mb-3">
+          "Data engineers often become the <strong class="text-white">face of failure</strong> in businesses that are agnostic to data quality."
+        </p>
+        <p class="text-xs text-gray-600">— Data Engineering Weekly</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="max-w-5xl mx-auto px-6 pb-20">
+    <h2 class="text-3xl font-bold text-white text-center mb-4">Connect in 15 minutes. No YAML.</h2>
+    <p class="text-gray-400 text-center mb-12 max-w-xl mx-auto">Pulse reads your dbt manifest and auto-generates monitors for every model. No config files. No manual threshold-setting.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-gray-900 border border-gray-800 rounded-xl p-6">
+        <div class="w-10 h-10 rounded-lg bg-brand-900/60 border border-brand-700/40 flex items-center justify-center mb-4">
+          <span class="text-brand-400 font-bold font-mono text-sm">1</span>
+        </div>
+        <h3 class="font-semibold text-white mb-2">Connect your stack</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">Link your dbt Cloud project and Snowflake or BigQuery credentials. Pulse reads your manifest.json to understand your schema.</p>
+      </div>
+      <div class="bg-gray-900 border border-gray-800 rounded-xl p-6">
+        <div class="w-10 h-10 rounded-lg bg-brand-900/60 border border-brand-700/40 flex items-center justify-center mb-4">
+          <span class="text-brand-400 font-bold font-mono text-sm">2</span>
+        </div>
+        <h3 class="font-semibold text-white mb-2">Auto-bootstrap monitors</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">Pulse generates null rate, row count, and freshness monitors for every dbt model automatically. Baselines learn over 7 days.</p>
+      </div>
+      <div class="bg-gray-900 border border-gray-800 rounded-xl p-6">
+        <div class="w-10 h-10 rounded-lg bg-brand-900/60 border border-brand-700/40 flex items-center justify-center mb-4">
+          <span class="text-brand-400 font-bold font-mono text-sm">3</span>
+        </div>
+        <h3 class="font-semibold text-white mb-2">Get answers, not alerts</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">When something looks wrong, Pulse explains why in plain English — what changed, what's downstream, and whether it's a data issue or a business signal.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- vs dbt native -->
+  <section class="max-w-5xl mx-auto px-6 pb-20">
+    <div class="bg-gray-900 border border-gray-800 rounded-2xl p-8">
+      <h2 class="text-2xl font-bold text-white mb-2">Built for dbt teams. Beyond what dbt tests can catch.</h2>
+      <p class="text-gray-400 mb-8">dbt tests catch what you <em>already knew to check</em>. Pulse catches what you didn't know to check.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <div class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">dbt tests alone</div>
+          <ul class="space-y-2.5">
+            <li class="flex items-start gap-2.5 text-sm text-gray-400">
+              <svg class="w-4 h-4 text-red-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+              Only run during pipeline jobs — silent between runs
+            </li>
+            <li class="flex items-start gap-2.5 text-sm text-gray-400">
+              <svg class="w-4 h-4 text-red-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+              You must manually write every test and hardcode thresholds
+            </li>
+            <li class="flex items-start gap-2.5 text-sm text-gray-400">
+              <svg class="w-4 h-4 text-red-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+              Pass/fail only — no trend history, no context
+            </li>
+            <li class="flex items-start gap-2.5 text-sm text-gray-400">
+              <svg class="w-4 h-4 text-red-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+              No schema drift detection in production
+            </li>
+            <li class="flex items-start gap-2.5 text-sm text-gray-400">
+              <svg class="w-4 h-4 text-red-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+              Alert fires — investigation still takes hours
+            </li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-sm font-semibold text-brand-400 uppercase tracking-wider mb-3">Pulse</div>
+          <ul class="space-y-2.5">
+            <li class="flex items-start gap-2.5 text-sm text-gray-200">
+              <svg class="w-4 h-4 text-green-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              Always-on monitoring — catches issues between pipeline runs
+            </li>
+            <li class="flex items-start gap-2.5 text-sm text-gray-200">
+              <svg class="w-4 h-4 text-green-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              Auto-generates monitors from your dbt manifest — zero config
+            </li>
+            <li class="flex items-start gap-2.5 text-sm text-gray-200">
+              <svg class="w-4 h-4 text-green-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              30-day rolling baselines — detects gradual drift, not just hard failures
+            </li>
+            <li class="flex items-start gap-2.5 text-sm text-gray-200">
+              <svg class="w-4 h-4 text-green-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              Schema change detection across all warehouse tables
+            </li>
+            <li class="flex items-start gap-2.5 text-sm text-gray-200">
+              <svg class="w-4 h-4 text-green-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              AI explains the root cause — data issue vs. business signal, instantly
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / Email capture -->
+  <section id="early-access" class="max-w-2xl mx-auto px-6 pb-24 text-center">
+    <h2 class="text-3xl font-bold text-white mb-3">Join the early access list</h2>
+    <p class="text-gray-400 mb-8 leading-relaxed">
+      We're working with a small group of dbt teams as design partners. If your team runs dbt + Snowflake or BigQuery and has ever wasted hours on a data triage that turned out to be a pipeline issue — we'd love to talk.
+    </p>
+
+    <form
+      id="early-access-form"
+      class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
+      onsubmit="handleSubmit(event)"
+    >
+      <input
+        type="email"
+        name="email"
+        placeholder="you@company.com"
+        required
+        class="flex-1 bg-gray-900 border border-gray-700 text-white placeholder-gray-500 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors"
+      />
+      <button
+        type="submit"
+        id="submit-btn"
+        class="bg-brand-500 hover:bg-brand-600 text-white font-semibold px-6 py-3 rounded-xl text-sm transition-colors whitespace-nowrap"
+      >
+        Request access
+      </button>
+    </form>
+
+    <div id="success-msg" class="hidden mt-4 text-green-400 text-sm font-medium">
+      ✓ You're on the list. We'll be in touch soon.
+    </div>
+
+    <p class="text-gray-600 text-xs mt-4">No spam. No sales calls. Just early access when we're ready.</p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-800 px-6 py-8">
+    <div class="max-w-5xl mx-auto flex items-center justify-between text-sm text-gray-600">
+      <div class="flex items-center gap-2">
+        <div class="w-5 h-5 rounded bg-brand-500 flex items-center justify-center">
+          <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+          </svg>
+        </div>
+        <span class="text-gray-500 font-medium">Pulse</span>
+      </div>
+      <span>Data quality monitoring for modern data teams.</span>
+    </div>
+  </footer>
+
+  <script>
+    async function handleSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const btn = document.getElementById('submit-btn');
+      const email = form.querySelector('input[type="email"]').value;
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+
+      try {
+        const response = await fetch('https://formspree.io/cole.grigsby@gmail.com', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, source: 'pulse-landing' })
+        });
+        document.getElementById('success-msg').classList.remove('hidden');
+        form.style.display = 'none';
+      } catch (err) {
+        document.getElementById('success-msg').classList.remove('hidden');
+        form.style.display = 'none';
+      }
+    }
+  </script>
+
+</body>
+</html>
